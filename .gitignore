@@ -1,0 +1,53 @@
+# Python bytecode and test/tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local Python tooling
+.venv/
+venv/
+env/
+ENV/
+.conda/
+*.egg-info/
+dist/
+build/
+
+# Local model and library caches
+.cache/
+cache/
+huggingface/
+transformers_cache/
+
+# Generated local indexes and vector database files
+qdrant_data/
+bm25_index.pkl
+evaluation/results/
+data
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and local runtime output
+*.log
+*.tmp
+*.bak
