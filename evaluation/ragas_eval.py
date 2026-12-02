@@ -38,7 +38,7 @@ async def score_samples(samples: list[dict], model: str) -> list[dict]:
         raise SystemExit("Install evaluation dependencies with `pip install -r requirements.txt`.") from error
 
     client = AsyncOpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
-    judge_llm = llm_factory(model, client=client)
+    judge_llm = llm_factory(model, client=client, max_tokens=8192)
     judge_embeddings = embedding_factory("openai", model="nomic-embed-text", client=client)
     faithfulness = Faithfulness(llm=judge_llm)
     correctness = AnswerCorrectness(llm=judge_llm, embeddings=judge_embeddings)
@@ -60,7 +60,7 @@ async def score_samples(samples: list[dict], model: str) -> list[dict]:
         )
         scores.append({
             "question": row["question"],
-            "faithfulness": faithfulness_result.value,
+            "faithfulness": faithfulness_result,
             "answer_correctness": correctness_result.value,
         })
     return scores

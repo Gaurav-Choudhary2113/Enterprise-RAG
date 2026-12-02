@@ -91,9 +91,18 @@ def generate_answer(query: str, results: list[dict]) -> dict:
             "temperature": LLM_TEMPERATURE,
             "num_predict": LLM_MAX_TOKENS,
         },
+        # Qwen reasoning models can spend the whole output budget in an
+        # internal ``thinking`` field, leaving ``content`` empty.  RAG answer
+        # evaluation needs the user-facing answer in ``content``.
+        think=False,
     )
 
-    answer_text = response["message"]["content"]
+    answer_text = response["message"]["content"].strip()
+    if not answer_text:
+        raise RuntimeError(
+            "Ollama returned an empty answer. Check the selected model and "
+            "its generation-token limit before running evaluation."
+        )
 
     # Build source citations from the retrieved chunks
     sources = []
